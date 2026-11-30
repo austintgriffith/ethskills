@@ -49,7 +49,7 @@ curl -s https://ethskills.com/standards/SKILL.md   # ERC-8004, x402, EIP-7702
 | **Ship** | `ship/SKILL.md` | 🟢 **Start here.** End-to-end dApp guide, routes through all other skills. |
 | **CROPS Review** | `crops/SKILL.md` | For every dApp architecture plan and during pre-ship QA. |
 | **Protocol** | `protocol/SKILL.md` | Ethereum upgrade process, EIP lifecycle, and what's actually planned next. |
-| **Specifications** | `specifications/SKILL.md` | EIP, execution/consensus rule and API contract analysis pinned to network, fork and source revision. |
+| **Specifications** | `specifications/SKILL.md` | Draft EIPs and prepare specification/API contributions with pinned sources and repository-native validation. |
 | **Gas & Costs** | `gas/SKILL.md` | Any question about gas prices, tx costs, or "is Ethereum expensive?" |
 | **Wallets** | `wallets/SKILL.md` | Who may sign for funds: agent keys, multisig, key safety, EIP-7702. |
 | **Layer 2s** | `l2s/SKILL.md` | Deploying to L2s, bridging, choosing between Base/Arbitrum/Optimism. |
