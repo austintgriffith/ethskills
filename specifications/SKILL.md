@@ -19,7 +19,7 @@ Ask for missing context when it changes the answer. You may explain alternatives
 
 ## Route to the source that owns the claim
 
-Prefer available authoritative checkouts; confirm repository identity, revision and local modifications before citing them. Inspect paths at that revision rather than assuming layouts remain fixed. Do not switch, reset or overwrite a user's checkout to obtain a version. If no suitable local source exists, read the official repository remotely, resolve the ref to a commit, and cite immutable file links. If remote access is unavailable, state the coverage gap rather than supply remembered normative text.
+Prefer available authoritative checkouts; confirm repository identity, revision and local modifications before citing them. If `origin` is a contributor fork, verify the official upstream relationship and revision provenance rather than treating the fork name as authority. Inspect paths at that revision rather than assuming layouts remain fixed. Do not switch, reset or overwrite a user's checkout to obtain a version. If no suitable local source exists, read the official repository remotely, resolve the ref to a commit, and cite immutable file links. If remote access is unavailable, state the coverage gap rather than supply remembered normative text.
 
 | Claim | Official source | Starting points to locate at the chosen revision |
 | --- | --- | --- |
