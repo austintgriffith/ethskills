@@ -1,11 +1,21 @@
 ---
 name: specifications
-description: "Use to draft new EIPs, prepare contributions to Ethereum execution/consensus specifications or Beacon REST and execution JSON-RPC/Engine APIs, and explain or review their requirements against authoritative versioned sources. For live/scheduled fork status use /protocol; for choosing deployed application standards use /standards."
+description: "Use to understand and extend Ethereum protocol specifications: draft EIPs, contribute execution/consensus rules or Beacon REST and execution JSON-RPC/Engine APIs, and explain or review requirements against authoritative versioned sources. For live/scheduled fork status use /protocol; for choosing deployed application standards use /standards."
 ---
 
 # Ethereum Specifications
 
 A proposal, a fork's rules, an API schema, and a client's behavior answer different questions. Do not use one as proof of another. A default branch can contain future forks; an EIP marked `Final` does not establish network activation.
+
+## How the repositories fit together
+
+EIPs describe individual proposed changes and their rationale. Execution-specs and consensus-specs describe the composed rules at the execution and consensus layers; a fork can integrate several EIPs. These layers cooperate through the Engine API in execution-apis. That repository also defines the public execution JSON-RPC interface. Beacon-APIs defines the consensus node's REST interface. Public APIs expose data and operations; they do not replace the underlying state-transition rules or the internal Engine contract.
+
+The layers justify separate specifications when they own different behavior or interfaces, not one new spec repository per EIP. Scope a change by the boundary it affects:
+
+- An execution-only rule needs an EL change and tests; add CL or API changes only if their validation, data or interaction contracts change. A cross-layer change needs coordinated EL/CL rules and, where affected, Engine definitions. A public response or endpoint change belongs in its API specification even if consensus rules stay unchanged.
+- Fork-specific rules preserve earlier protocol behavior while defining a changed rule set. Use the target repository's fork/feature mechanism, not a parallel specification copied from scratch: execution-specs uses complete fork copies; consensus-specs describes fork deltas with inheritance. Follow their own rules for shared definitions and propagation to later forks.
+- A different network configuration or preset does not by itself require a new protocol specification. Separate semantic changes from parameter choices. Editorial fixes and corrections to an incorrectly expressed existing rule do not automatically require a new fork or API version; proposed behavior changes need compatibility analysis and the relevant maintainer process. Independently version an interface when its compatibility/versioning rules require it, not simply because another repository changed.
 
 ## Establish the question's version
 

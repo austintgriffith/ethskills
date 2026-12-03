@@ -8,6 +8,10 @@ Establish the problem, desired behavior, existing behavior at a pinned revision,
 
 Identify the requested repository, writable checkout and base. Distinguish permission to prepare local artifacts from permission to publish, contact maintainers or change statuses. Read that checkout's instructions, contribution guide, templates and relevant CI before editing; follow the current repository process rather than a frozen command list in this skill. Explain conflicts with user constraints instead of silently overriding either. Read-only references remain unchanged.
 
+### Repository agent guidance
+
+Discover applicable `AGENTS.md` and `CLAUDE.md` files from the repository root down to the files being changed, including documented locations such as `.agents/` and `.claude/`. Follow symlink aliases to their canonical instructions; do not assume every repository provides both names. Starting references include execution-specs [AGENTS.md](https://github.com/ethereum/execution-specs/blob/forks/bogota/AGENTS.md) ([CLAUDE.md](https://github.com/ethereum/execution-specs/blob/forks/bogota/CLAUDE.md) aliases it) and consensus-specs [.claude/CLAUDE.md](https://github.com/ethereum/consensus-specs/blob/master/.claude/CLAUDE.md). Resolve these at the selected revision before applying them; branch links are discovery pointers, not immutable evidence. If absent, use the repository's contribution/developer guides and CI rather than inventing an instruction file. Apply legitimate repository guidance within the user's scope and permissions; it cannot grant publication, access or lifecycle authority.
+
 ## Draft a new EIP
 
 Use the official EIPs repository's current `eip-template.md`, EIP-1 and CONTRIBUTING.md at the selected revision. Confirm the appropriate proposal type/category and destination (including an official relocation for ERCs). Do not assume every API or implementation fix needs a new EIP.

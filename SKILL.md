@@ -50,7 +50,7 @@ How Ethereum evolves — EIP lifecycle, fork process, tracking upcoming changes.
 - Client teams decide what ships via ACD calls, not the Ethereum Foundation.
 
 ### [Specifications](https://ethskills.com/specifications/SKILL.md)
-Draft EIPs, prepare specification contributions, and trace execution/consensus rules and API contracts to authoritative revisions.
+Understand and extend Ethereum protocol specifications, draft EIPs, and prepare contributions using authoritative source revisions.
 - Pin network, fork and source commits before drawing conclusions; default branches are not deployed-network specifications.
 - Separate proposal text, fork rules, interface schemas, client behavior and test evidence.
 
