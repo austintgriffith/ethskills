@@ -10,6 +10,6 @@ Follow both references and prose. The endpoint's path version, the consensus for
 
 ## A concrete reading path
 
-For `GET /eth/v2/beacon/blocks/{block_id}`, begin with the block identifier parameter, follow the success envelope to the selected fork's signed block type, and inspect the error and content-negotiation branches. The `v2` in the path does not identify the fork or Engine method version. A response that fits a schema is not itself evidence of canonicality, finality or an independently valid execution payload.
+For `GET /eth/v2/beacon/blocks/{block_id}`, `apis/beacon/blocks/block.v2.yaml` is the endpoint definition to locate in the selected revision. Begin with the block identifier parameter, follow the success envelope to the selected fork's signed block type, and inspect the error and content-negotiation branches. The `v2` in the path does not identify the fork or Engine method version. A response that fits a schema is not itself evidence of canonicality, finality or an independently valid execution payload.
 
 For a response change, trace which consumers and fork variants are affected, then locate maintained schemas, examples and generated bundles through current repository guidance. Linting/bundling checks the API description; confirming a node actually supports the behavior requires implementation evidence. Changes to underlying consensus semantics belong in consensus-specs as well, not solely in an API response schema.

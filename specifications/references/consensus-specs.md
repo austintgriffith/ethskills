@@ -17,7 +17,7 @@ Resolve both before interpreting a constant or test. A minimal-preset result is 
 
 ## How documents become evidence
 
-Build tooling extracts and composes specification code into executable Python used by the test harness. Editing generated Python alone loses the maintained source change. The test area includes Python cases, generators and descriptions of the cross-client test formats. For example, operation fixtures describe pre-state, an operation and expected post-state or failure; fork-choice tests exercise another kind of behavior.
+Build tooling under `pysetup/` extracts and composes specification code into executable Python used by the test harness. Editing generated Python alone loses the maintained source change. The test tree separates cases under `tests/core/`, fixture producers under `tests/generators/`, and consumer-facing formats under `tests/formats/`. For example, operation fixtures describe pre-state, an operation and expected post-state or failure; fork-choice tests exercise another kind of behavior.
 
 For an attestation change, trace the relevant type and processing/validation functions through their inherited definitions, then find matching operation and fork-boundary cases. For execution-payload acceptance, also follow the Engine calls into execution-apis and the EL's validation responsibilities. A CL test with an execution-engine stub does not establish real EL/CL interoperability.
 

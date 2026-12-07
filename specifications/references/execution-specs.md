@@ -16,7 +16,7 @@ Start with the fork's transition/validation code for transaction or block questi
 
 ## From a proposed rule to client evidence
 
-Python cases can be **filled** through a transition tool to produce JSON fixtures. Clients then consume those fixtures to compare behavior. Successful filling establishes that fixtures were generated; it does not establish that another client passed them. Read the repository's testing documentation to choose the relevant path and interpret its results.
+Python cases can be **filled** through a transition tool to produce JSON fixtures. Clients then consume those fixtures to compare behavior. Successful filling establishes that fixtures were generated; it does not establish that another client passed them. The framework also offers direct RPC-based execution without fixture generation. Read the repository's testing documentation to choose the relevant path and interpret its results.
 
 For an opcode change, a useful starting map is instruction implementation → dispatch/gas helpers → tests for result, state, gas and exceptional execution. For transaction validity, distinguish rejection before execution from a transaction that executes and fails. Keep the EIP's proposed rule, the reference implementation and client test results separate in the explanation.
 
