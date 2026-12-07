@@ -1,9 +1,15 @@
-# Beacon APIs: consensus node REST interfaces
+# Beacon APIs
 
-[ethereum/beacon-APIs](https://github.com/ethereum/beacon-APIs) describes Beacon REST endpoints and their schemas. Use it for request/response contracts; consult consensus-specs for the underlying consensus rules.
+[ethereum/beacon-APIs](https://github.com/ethereum/beacon-APIs) defines Beacon REST contracts. Consult consensus-specs for underlying consensus rules.
 
-Discover agent files where present, then inspect README/contribution guidance and current CI. They determine source versus generated files, validation/bundling tools and contribution process. If no agent files exist, continue with those upstream guides rather than inventing instructions.
+## Start upstream
 
-Start at the endpoint definition and follow referenced parameters, types and responses. Check the selected endpoint/fork version, media types, headers, errors and accompanying prose. An endpoint version is not a consensus fork or Engine API version, and schema validity does not establish canonicality or finality.
+Look for agent files, then inspect README/contribution guidance and CI for maintained sources, generated bundles and validation tools.
 
-For a contribution, clarify the consumer-visible change and compatibility expectations before drafting schemas/examples and focused tests. Identify any missing semantics or implementation evidence; a documented endpoint does not prove a node supports or exposes it.
+## Investigate
+
+- Which endpoint/fork variant and referenced types apply?
+- What do parameters, media types, headers, errors and prose require?
+- What consumer-visible change and compatibility expectations justify a patch?
+
+Prepare affected schemas, examples and tests through upstream guidance. Endpoint versions are distinct from consensus forks and Engine versions. Schema validity does not establish canonicality, finality or node support.

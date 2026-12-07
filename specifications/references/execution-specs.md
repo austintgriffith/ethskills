@@ -1,9 +1,15 @@
-# Execution specifications: EL behavior
+# Execution specifications
 
-[ethereum/execution-specs](https://github.com/ethereum/execution-specs) describes execution-layer state transitions in Python. It is useful for tracing transaction, block and VM behavior and preparing changes with corresponding tests.
+[ethereum/execution-specs](https://github.com/ethereum/execution-specs) describes execution-layer state transitions in Python.
 
-Discover current `AGENTS.md`/`CLAUDE.md` guidance; root `AGENTS.md` and its `CLAUDE.md` alias are starting locations to check, not assumed permanent structure. Read the contribution, spec-writing and verification guides linked by the repository. Use them to select the fork, source layout, test framework, commands and contribution prerequisites.
+## Start upstream
 
-EL forks have been organized as complete copies. Inspect the selected revision's inheritance/propagation conventions before changing shared definitions or later forks; avoid abstractions that contradict repository style. Trace the intended validation or transition and its test coverage, then identify whether CL/Engine interaction changes too.
+Look for `AGENTS.md` and `CLAUDE.md`; the root files have served as canonical guidance and an alias. Read the repository's contribution, spec-writing and verification guides for current layout, workflow and prerequisites.
 
-Prepare the focused patch and rule-derived tests in an authorized writable target. Report unresolved fork integration, test execution or maintainer-process questions rather than treating a local patch as submission-ready.
+## Investigate
+
+- Which fork's transaction, block or VM rule is affected?
+- How are fork copies, shared definitions and later-fork propagation handled at this revision?
+- Which tests exercise the rule, and do CL/Engine interactions change?
+
+Use upstream guidance to prepare the focused patch and tests. Identify remaining fork-integration, validation or contribution-readiness questions.
