@@ -41,7 +41,12 @@ cast rpc anvil_setIntervalMining 1
 
 For a frozen live demo, enable interval mining. Mining a single block with `evm_mine` restamps `block.timestamp` once and it freezes again immediately; manual mining and `evm_increaseTime` are for controlled single-step tests, not a running demo. Add `--block-time 1` to the fork script when the project should always run that way.
 
-In Hardhat, use the `hardhat_*` equivalents (`hardhat_impersonateAccount`, `hardhat_setBalance`, `hardhat_setStorageAt`) and `evm_setIntervalMining` (milliseconds) or `mining.interval` in `hardhat.config.ts`.
+In Hardhat, use the `hardhat_*` equivalents (`hardhat_impersonateAccount`, `hardhat_setBalance`, `hardhat_setStorageAt`) and `evm_setIntervalMining` (milliseconds) or `mining.interval` in `hardhat.config.ts`. Hardhat rejects `cast send` and `cast call` (`duplicate field data`), so send impersonated transfers through `cast rpc`:
+
+```bash
+cast rpc hardhat_impersonateAccount <whale>
+cast rpc eth_sendTransaction '{"from":"<whale>","to":"<token>","data":"'$(cast calldata "transfer(address,uint256)" <demo-account> <amount>)'"}'
+```
 
 ## Build a static IPFS release
 
