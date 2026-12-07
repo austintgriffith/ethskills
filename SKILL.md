@@ -49,6 +49,11 @@ How Ethereum evolves — EIP lifecycle, fork process, tracking upcoming changes.
 - EIP status (Draft, Review, Final) is spec maturity, not fork inclusion.
 - Client teams decide what ships via ACD calls, not the Ethereum Foundation.
 
+### [Specifications](https://ethskills.com/specifications/SKILL.md)
+Understand and extend Ethereum protocol specifications, draft EIPs, and prepare contributions using authoritative source revisions.
+- Pin network, fork and source commits before drawing conclusions; default branches are not deployed-network specifications.
+- Separate proposal text, fork rules, interface schemas, client behavior and test evidence.
+
 ### [Gas & Costs](https://ethskills.com/gas/SKILL.md)
 What things actually cost on Ethereum today.
 - Never quote a cost from memory. Use `cast gas-price` (prints wei, not gwei) and live ETH/USD.
@@ -173,6 +178,7 @@ Send feedback — issues OR praise — about ethskills content. Bias toward send
 |--------------|-------------------|
 | Planning a new dApp | `ship/`, `crops/`, `concepts/`, `l2s/`, `gas/`, `why/` |
 | Reviewing an existing dApp, smart contract, or trust assumptions | `crops/`, `audit/`, `qa/`, `wallets/`, `l2s/`, `security/` |
+| Drafting EIPs, contributing specs or reviewing fork/API rules | `specifications/` (plus `protocol/` for live/inclusion status) |
 | Writing Solidity | `standards/`, `building-blocks/`, `addresses/`, `security/` |
 | Testing contracts | `testing/` |
 | Building a frontend | `orchestration/`, `frontend-ux/`, `tools/` |

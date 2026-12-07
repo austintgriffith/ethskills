@@ -15,6 +15,7 @@
     "./ship",
     "./crops",
     "./protocol",
+    "./specifications",
     "./gas",
     "./wallets",
     "./l2s",
