@@ -4,7 +4,7 @@
 
 ## Start upstream
 
-Inspect current agent/contribution guidance, EIP-1 and the proposal template. Follow official relocations, including for ERC work. Let those sources determine format, metadata, assets and review process.
+Use the repository overview to find its current proposal process, contributor guidance and template. EIP-1 is the process starting point; follow current links and any official relocation, including for ERC work. Let upstream determine format, metadata, assets and review.
 
 ## Investigate
 

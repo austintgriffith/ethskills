@@ -4,7 +4,7 @@
 
 ## Start upstream
 
-Look for `AGENTS.md` and `CLAUDE.md`; the root files have served as canonical guidance and an alias. Read the repository's contribution, spec-writing and verification guides for current layout, workflow and prerequisites.
+Follow the repository overview to its contributor, specification-writing and verification guidance. Inspect applicable local working instructions and validation workflows for the selected revision’s layout, conventions and prerequisites.
 
 ## Investigate
 

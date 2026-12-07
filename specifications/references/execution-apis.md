@@ -4,7 +4,7 @@
 
 ## Start upstream
 
-Inspect agent/contribution guidance and the contributor, tool and test documentation for current coordination, compatibility and validation processes.
+Follow the repository overview to contribution, tooling and test guidance. Inspect applicable local working instructions and current workflows for coordination, compatibility and validation requirements.
 
 ## Investigate
 

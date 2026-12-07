@@ -4,7 +4,7 @@
 
 ## Start upstream
 
-Inspect agent guidance, including `.claude/CLAUDE.md` where present, plus README/developer guides and CI. Check their instructions for fork/feature work, generated artifacts and tests.
+Use the repository overview and linked developer guidance to discover fork/feature organization, maintained versus generated sources and test workflows. Read applicable local working instructions before preparing changes.
 
 ## Investigate
 

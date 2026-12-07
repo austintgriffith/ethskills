@@ -4,7 +4,7 @@
 
 ## Start upstream
 
-Look for agent files, then inspect README/contribution guidance and CI for maintained sources, generated bundles and validation tools.
+Follow the repository overview and contributor guidance to maintained definitions, generated bundles and validation workflows. Inspect applicable local working instructions rather than assuming a particular tool or layout.
 
 ## Investigate
 
