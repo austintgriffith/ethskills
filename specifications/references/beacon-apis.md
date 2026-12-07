@@ -1,15 +1,15 @@
-# Beacon APIs
+# Beacon APIs: the REST view of a consensus node
 
-[ethereum/beacon-APIs](https://github.com/ethereum/beacon-APIs) defines Beacon REST contracts. Consult consensus-specs for underlying consensus rules.
+[ethereum/beacon-APIs](https://github.com/ethereum/beacon-APIs) specifies the HTTP interface used to query a beacon node and support interactions such as validator duties and block publication. It describes wire-level requests and responses. Consensus-specs owns the chain's underlying structures and rules; the API repository describes how consumers access them.
 
-## Start upstream
+## Navigate the OpenAPI graph
 
-Follow the repository overview and contributor guidance to maintained definitions, generated bundles and validation workflows. Inspect applicable local working instructions rather than assuming a particular tool or layout.
+`beacon-node-oapi.yaml` is the entry document. Endpoint definitions are split into `apis/`, with shared types and parameters elsewhere in the tree. A path can reference a response envelope, which references a fork-specific object, which references shared primitives. Looking only at the endpoint file can miss most of the contract.
 
-## Investigate
+Follow both references and prose. The endpoint's path version, the consensus fork of the returned data and the content representation are distinct choices. JSON and SSZ can coexist for an endpoint where specified; check its media types rather than relying on a broad README description. Headers, error responses and metadata such as optimistic execution or finality also affect what a consumer can conclude.
 
-- Which endpoint/fork variant and referenced types apply?
-- What do parameters, media types, headers, errors and prose require?
-- What consumer-visible change and compatibility expectations justify a patch?
+## A concrete reading path
 
-Prepare affected schemas, examples and tests through upstream guidance. Endpoint versions are distinct from consensus forks and Engine versions. Schema validity does not establish canonicality, finality or node support.
+For `GET /eth/v2/beacon/blocks/{block_id}`, begin with the block identifier parameter, follow the success envelope to the selected fork's signed block type, and inspect the error and content-negotiation branches. The `v2` in the path does not identify the fork or Engine method version. A response that fits a schema is not itself evidence of canonicality, finality or an independently valid execution payload.
+
+For a response change, trace which consumers and fork variants are affected, then locate maintained schemas, examples and generated bundles through current repository guidance. Linting/bundling checks the API description; confirming a node actually supports the behavior requires implementation evidence. Changes to underlying consensus semantics belong in consensus-specs as well, not solely in an API response schema.
