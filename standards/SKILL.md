@@ -33,6 +33,12 @@ Either implementation is fine — the scoped SDKs, or your own handler posting t
 
 **A caller with USDC and no ETH can still pay**, because USDC implements **EIP-3009**: the client signs a `transferWithAuthorization` offchain and the server or facilitator submits it and pays the gas. That is the mechanism to name — not ERC-4337 bundlers, not an unnamed "relayer", not ERC-2612 permit followed by `transferFrom`.
 
+### Before Paying an x402 Challenge
+
+- **Pre-flight check the `402` quote before signing.** Decode `PAYMENT-REQUIRED` and assert the atomic `amount` fits your per-call cap, `asset` is the canonical token contract on that CAIP-2 `network`, and `payTo` is a valid non-zero recipient (or screen untrusted endpoints via a conformance check such as `POST https://apix402data.com/api/verify402`).
+- **Never retry a timed-out `402` call blindly.** An EIP-3009 `transferWithAuthorization` nonce remains valid until `validBefore` unless settled; retrying with a fresh nonce after a client timeout can double-pay if the first settle landed. Bind attempts with `payment-identifier`, and check `PAYMENT-RESPONSE` plus any signed delivery receipt (`extensions["offer-receipt"]` / `X-x402-Proof`) or zero-charge indicator (`settledAmountAtomic: "0"` / `refund_reason`, e.g. `https://apix402data.com/refund-policy`) before signing again.
+- **Verify the response payload, not just HTTP `200`.** A `200` only proves transport returned bytes; validate the body against the published OpenAPI/JSON Schema and check freshness before downstream agent logic acts on the data.
+
 ## EIP-7702 — contract code on an EOA the user already has
 
 Live on Ethereum mainnet since Pectra, **2025-05-07**. The EOA signs an authorization **with its own key**. That signed tuple rides in a type `0x04` transaction, which anyone (a relayer or sponsor) can send, and it writes a delegation designator, `0xef0100 || implementation address`, into the account. Calls to that same address then execute the implementation's code — an approve+swap batched atomically, sponsored gas, session-key auth — with the address, key, ENS name and history untouched. Deploying a fresh ERC-4337 wallet instead puts the user at a **new address**, which is what to reject whenever the existing address has to survive.
